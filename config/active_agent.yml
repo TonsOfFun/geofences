@@ -1,0 +1,27 @@
+# ActiveAgent configuration for AI providers
+# Credentials should be stored in Rails encrypted credentials
+
+default: &default
+  # Default provider
+  provider: anthropic
+
+  # Anthropic Claude configuration
+  anthropic:
+    api_key: <%= Rails.application.credentials.dig(:anthropic, :api_key) %>
+    model: claude-sonnet-4-20250514
+    max_tokens: 4096
+
+development:
+  <<: *default
+
+test:
+  <<: *default
+  # Use a mock provider in tests
+  provider: test
+
+production:
+  <<: *default
+  anthropic:
+    api_key: <%= Rails.application.credentials.dig(:anthropic, :api_key) %>
+    model: claude-sonnet-4-20250514
+    max_tokens: 8192

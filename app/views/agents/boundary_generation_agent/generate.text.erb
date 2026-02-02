@@ -1,0 +1,32 @@
+Generate historical boundary data for the following request:
+
+Location: <%= location %>
+Year: <%= year.negative? ? "#{year.abs} BCE" : "#{year} CE" %>
+<% if era.present? %>Era: <%= era %><% end %>
+Detail Level: <%= detail_level %>
+
+Please generate a GeoJSON FeatureCollection containing:
+
+1. The main boundary polygon for <%= location %> at this time period
+2. Any notable sub-regions or districts if applicable (for <%= detail_level %> detail)
+3. Include the following properties for each feature:
+   - name: The name of the region/area
+   - type: The type of boundary (city, kingdom, empire, district, etc.)
+   - start_year: When this boundary came into existence
+   - end_year: When this boundary ceased to exist (null if still valid)
+   - description: Brief historical context
+   - confidence_score: Your confidence in the accuracy (0.0 to 1.0)
+   - sources: Array of historical sources used
+
+<% case detail_level %>
+<% when :low %>
+Provide only the main outer boundary with simplified geometry (fewer coordinate points).
+<% when :medium %>
+Provide the main boundary with moderate detail and major sub-divisions.
+<% when :high %>
+Provide detailed boundaries including city walls, districts, and notable landmarks.
+Include as much geographic precision as historical records allow.
+<% end %>
+
+Return ONLY valid GeoJSON, no additional explanation.
+Ensure all coordinates are in [longitude, latitude] order per GeoJSON specification.

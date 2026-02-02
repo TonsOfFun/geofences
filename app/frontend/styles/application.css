@@ -1,0 +1,68 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Custom styles for map components */
+.maplibregl-map {
+  font-family: inherit;
+}
+
+.maplibregl-ctrl-group {
+  @apply bg-gray-800 border-gray-700;
+}
+
+.maplibregl-ctrl-group button {
+  @apply text-gray-300 hover:bg-gray-700;
+}
+
+/* Timeline slider */
+.timeline-slider {
+  @apply h-2 bg-gray-700 rounded-full;
+}
+
+.timeline-slider::-webkit-slider-thumb {
+  @apply appearance-none w-4 h-4 bg-indigo-500 rounded-full cursor-pointer;
+}
+
+/* 3D canvas container */
+.three-canvas-container {
+  @apply absolute inset-0 pointer-events-none;
+}
+
+.three-canvas-container.interactive {
+  @apply pointer-events-auto;
+}
+
+/* Polygon drawing tools */
+.draw-tool-active {
+  @apply ring-2 ring-indigo-500 ring-offset-2 ring-offset-gray-800;
+}
+
+/* Building highlight */
+.building-selected {
+  stroke: #4F46E5;
+  stroke-width: 3;
+  fill-opacity: 0.8;
+}
+
+/* STL dropzone */
+.stl-dropzone {
+  @apply border-2 border-dashed border-gray-600 rounded-lg p-8 text-center transition-colors;
+}
+
+.stl-dropzone.active {
+  @apply border-indigo-500 bg-indigo-500/10;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  @apply w-2;
+}
+
+::-webkit-scrollbar-track {
+  @apply bg-gray-800;
+}
+
+::-webkit-scrollbar-thumb {
+  @apply bg-gray-600 rounded-full hover:bg-gray-500;
+}

@@ -1,0 +1,75 @@
+Generate comprehensive seed data for a historical mapping application.
+
+Theme: <%= theme %>
+<% if regions.any? %>
+Regions to include: <%= regions.join(", ") %>
+<% end %>
+<% if time_range %>
+Time period: <%= time_range.first.negative? ? "#{time_range.first.abs} BCE" : "#{time_range.first} CE" %> to <%= time_range.last.negative? ? "#{time_range.last.abs} BCE" : "#{time_range.last} CE" %>
+<% end %>
+
+Generate a JSON object with the following structure:
+
+{
+  "historical_periods": [
+    {
+      "name": "Period name",
+      "era_code": "lowercase_code",
+      "start_year": -500,
+      "end_year": 500,
+      "description": "Brief description of this period"
+    }
+  ],
+  "geofences": [
+    {
+      "name": "Region/Entity name",
+      "description": "Description of this region",
+      "historical_period": "era_code reference",
+      "start_year": -27,
+      "end_year": 476,
+      "source": "ai_generated",
+      "geojson_url": "URL to external GeoJSON if available, or null",
+      "approximate_center": {
+        "lng": 12.4964,
+        "lat": 41.9028
+      },
+      "properties": {
+        "type": "empire|kingdom|city|region",
+        "capital": "Capital city if applicable"
+      }
+    }
+  ],
+  "building_types": [
+    {
+      "era_code": "era reference",
+      "name": "Building type",
+      "category": "residential|commercial|religious|civic|military",
+      "typical_height": 10,
+      "roof_shapes": ["gabled", "dome"],
+      "materials": ["stone", "marble"],
+      "description": "Brief description"
+    }
+  ],
+  "external_resources": [
+    {
+      "name": "Resource name",
+      "url": "URL to external dataset",
+      "type": "geojson|shapefile|api",
+      "description": "What this resource contains"
+    }
+  ]
+}
+
+Include:
+1. At least 3-5 historical periods relevant to the theme
+2. At least 5-10 major geofences (empires, kingdoms, major cities)
+3. Common building types for each era
+4. Links to real external GeoJSON resources where available (e.g., from Natural Earth, GADM, or historical GIS projects)
+
+For geojson_url, prefer these real data sources when applicable:
+- Natural Earth: https://www.naturalearthdata.com/
+- GADM: https://gadm.org/
+- Ancient World Mapping Center
+- Digital Atlas of Roman and Medieval Civilizations
+
+Return ONLY the JSON object, no additional text.

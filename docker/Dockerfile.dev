@@ -1,0 +1,39 @@
+FROM ruby:3.3.0-slim
+
+# Install system dependencies
+RUN apt-get update -qq && \
+    apt-get install -y --no-install-recommends \
+    build-essential \
+    libpq-dev \
+    libgeos-dev \
+    libproj-dev \
+    proj-bin \
+    nodejs \
+    npm \
+    git \
+    curl \
+    pkg-config \
+    && rm -rf /var/lib/apt/lists/*
+
+# Install Yarn
+RUN npm install -g yarn
+
+# Set working directory
+WORKDIR /app
+
+# Install Ruby dependencies
+COPY Gemfile Gemfile.lock ./
+RUN bundle install --jobs 4 --retry 3
+
+# Install JS dependencies
+COPY package.json yarn.lock* ./
+RUN yarn install || true
+
+# Copy application code
+COPY . .
+
+# Expose ports for Rails server and Vite HMR
+EXPOSE 3000 3036
+
+# Default command
+CMD ["bin/dev"]

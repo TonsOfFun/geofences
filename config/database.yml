@@ -1,0 +1,50 @@
+# PostgreSQL with PostGIS extension for geospatial data
+#
+# For local development without Docker:
+#   1. Install PostgreSQL with PostGIS
+#   2. Create databases: createdb geofences_development && createdb geofences_test
+#   3. Enable PostGIS: psql -d geofences_development -c "CREATE EXTENSION postgis;"
+#
+# For Docker development:
+#   docker compose -f docker/docker-compose.yml up postgres
+#
+default: &default
+  adapter: postgis
+  encoding: unicode
+  pool: <%= ENV.fetch("RAILS_MAX_THREADS") { 5 } %>
+
+development:
+  <<: *default
+  database: geofences_development
+  username: <%= ENV.fetch("POSTGRES_USER", "geofences") %>
+  password: <%= ENV.fetch("POSTGRES_PASSWORD", "development") %>
+  host: <%= ENV.fetch("POSTGRES_HOST", "localhost") %>
+  port: <%= ENV.fetch("POSTGRES_PORT", 5433) %>
+
+test:
+  <<: *default
+  database: geofences_test
+  username: <%= ENV.fetch("POSTGRES_USER", "geofences") %>
+  password: <%= ENV.fetch("POSTGRES_PASSWORD", "development") %>
+  host: <%= ENV.fetch("POSTGRES_HOST", "localhost") %>
+  port: <%= ENV.fetch("POSTGRES_PORT", 5433) %>
+
+production:
+  primary: &primary_production
+    <<: *default
+    database: geofences_production
+    username: geofences
+    password: <%= ENV["GEOFENCES_DATABASE_PASSWORD"] %>
+    url: <%= ENV["DATABASE_URL"] %>
+  cache:
+    <<: *primary_production
+    database: geofences_production_cache
+    migrations_paths: db/cache_migrate
+  queue:
+    <<: *primary_production
+    database: geofences_production_queue
+    migrations_paths: db/queue_migrate
+  cable:
+    <<: *primary_production
+    database: geofences_production_cable
+    migrations_paths: db/cable_migrate
