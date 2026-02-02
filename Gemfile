@@ -1,7 +1,7 @@
 source "https://rubygems.org"
 
 # Rails 8.0 stable
-gem "rails", "~> 8.0.0"
+gem "rails", "~> 8.1.2"
 
 # The modern asset pipeline for Rails
 gem "propshaft"
