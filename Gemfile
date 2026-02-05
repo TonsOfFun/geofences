@@ -16,7 +16,7 @@ gem "rgeo-geojson", "~> 2.2"
 gem "puma", ">= 5.0"
 
 # Frontend - Inertia.js with Vite
-gem "inertia_rails", "~> 3.0"
+gem "inertia_rails", "~> 3.17"
 gem "vite_rails", "~> 3.0"
 
 # AI Integration
