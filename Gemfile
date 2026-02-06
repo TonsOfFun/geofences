@@ -21,7 +21,7 @@ gem "vite_rails", "~> 3.0"
 
 # AI Integration
 gem "activeagent", github: "activeagents/activeagent", branch: "main"
-gem "anthropic", "~> 0.3"
+gem "anthropic", "~> 1.18"
 
 # Authentication & Authorization
 gem "bcrypt", "~> 3.1"
