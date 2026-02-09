@@ -33,7 +33,7 @@ gem "solid_queue"
 gem "solid_cable"
 
 # HTTP client for OSM Overpass API
-gem "faraday", "~> 2.9"
+gem "faraday", "~> 2.14"
 gem "faraday-retry"
 
 # JSON building
