@@ -1,6 +1,6 @@
 GIT
   remote: https://github.com/activeagents/activeagent.git
-  revision: b641710eeef76022e6fe9886e4759d759567a90b
+  revision: f763f68209aea5b98509b0dbe20748e36282ace8
   branch: main
   specs:
     activeagent (1.0.1)
@@ -280,7 +280,7 @@ GEM
       nio4r (~> 2.0)
     raabro (1.4.0)
     racc (1.8.1)
-    rack (3.2.4)
+    rack (3.2.5)
     rack-mini-profiler (4.0.1)
       rack (>= 1.2.0)
     rack-proxy (0.7.7)
